@@ -1,18 +1,205 @@
+
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FF TopUp — Diamond Store</title><link rel="stylesheet" href="style.css"></head>
-<body><header class="top"><a class="brand" href="index.html">💎 FF <span>TOPUP</span></a><nav><a href="#packages">Packages</a><a href="#order">অর্ডার</a><a href="admin.html">Admin</a></nav></header>
-<main><section class="hero"><div><p class="eyebrow">FAST • SAFE • MANUAL DELIVERY</p><h1>Free Fire<br><em>Diamond Top Up</em></h1><p>বাংলাদেশ ও মালয়েশিয়ার জন্য সহজ ও নিরাপদ অর্ডার। Player UID দিন, প্যাকেজ বেছে নিন, পেমেন্ট রেফারেন্স জমা দিন।</p><a class="btn" href="#order">এখনই অর্ডার করুন</a></div><div class="hero-art">💎<small>DIAMONDS</small></div></section>
-<section id="packages"><div class="section-head"><div><p class="eyebrow">CHOOSE YOUR PACK</p><h2>Diamond Packages</h2></div><div class="switch"><button id="bdBtn" class="active">বাংলাদেশ · BDT</button><button id="myBtn">Malaysia · MYR</button></div></div><div id="packageGrid" class="grid"></div></section>
-<section id="order" class="order-section"><div><p class="eyebrow">ORDER FORM</p><h2>আপনার অর্ডার দিন</h2><p class="muted">শুধু Player UID প্রয়োজন। কখনো Free Fire password দেবেন না।</p></div><form id="orderForm" class="panel">
-<label>দেশ / Country<select id="country"><option value="BD">বাংলাদেশ</option><option value="MY">Malaysia</option></select></label>
-<label>Player UID<input id="uid" required minlength="5" maxlength="24" placeholder="আপনার Free Fire Player UID"></label>
-<label>Diamond Package<select id="package" required></select></label>
-<label>Payment Method<select id="method" required></select></label>
-<label>Transaction ID / Reference<input id="trx" required maxlength="100" placeholder="পেমেন্টের Transaction ID"></label>
-<label>যোগাযোগ (মোবাইল / WhatsApp)<input id="contact" required maxlength="100" placeholder="+880... / +60..."></label>
-<div class="notice">পেমেন্ট করার আগে নিচের নির্দেশনা দেখুন। অর্ডার জমা হলে Admin ম্যানুয়ালি যাচাই করবেন।</div>
-<div id="paymentInfo" class="payment"></div><button class="btn full" type="submit">অর্ডার জমা দিন</button><p id="formMsg" class="message"></p></form></section>
-<section class="how"><h2>কীভাবে কাজ করে?</h2><div class="steps"><article><b>01</b><h3>প্যাকেজ বাছুন</h3><p>দেশ ও Diamond প্যাকেজ নির্বাচন করুন।</p></article><article><b>02</b><h3>পেমেন্ট করুন</h3><p>সাইটে দেখানো পেমেন্ট নির্দেশনা অনুসরণ করুন।</p></article><article><b>03</b><h3>রেফারেন্স দিন</h3><p>UID ও Transaction ID দিয়ে অর্ডার জমা দিন।</p></article><article><b>04</b><h3>ম্যানুয়াল ডেলিভারি</h3><p>Admin পেমেন্ট যাচাই করে Top Up সম্পন্ন করবেন।</p></article></div></section></main>
-<footer>© <span id="year"></span> FF TopUp. Independent third-party store; not affiliated with Garena.</footer>
-<script type="module" src="app.js"></script></body></html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FF TopUp — Diamond Store</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+.promo-slider {
+  max-width: 1120px;
+  margin: 24px auto 0;
+  padding: 0 24px;
+}
+.promo-slider a {
+  display: block;
+  overflow: hidden;
+  border-radius: 15px;
+}
+.promo-slider img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+}
+@media(max-width:700px) {
+  .promo-slider {
+    padding: 0 14px;
+    margin-top: 14px;
+  }
+  .promo-slider img {
+    max-height: 220px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html">💎 FF <span>TOPUP</span></a>
+  <nav>
+    <a href="#packages">Packages</a>
+    <a href="#order">অর্ডার</a>
+    <a href="admin.html">Admin</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- PROMOTION BANNER -->
+<section class="promo-slider">
+  <a href="#packages">
+    <img
+      src="https://raw.githubusercontent.com/shamimvip649-stack/ff-topup-bd-my/main/IMG_20261130_113951.jpg"
+      alt="FF TopUp Diamond Promotion">
+  </a>
+</section>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <p class="eyebrow">FAST • SAFE • MANUAL DELIVERY</p>
+    <h1>Free Fire<br><em>Diamond Top Up</em></h1>
+    <p>
+      বাংলাদেশ ও মালয়েশিয়ার জন্য সহজ ও নিরাপদ অর্ডার।
+      Player UID দিন, প্যাকেজ বেছে নিন, পেমেন্ট রেফারেন্স জমা দিন।
+    </p>
+    <a class="btn" href="#order">এখনই অর্ডার করুন</a>
+  </div>
+
+  <div class="hero-art">
+    💎
+    <small>DIAMONDS</small>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">CHOOSE YOUR PACK</p>
+      <h2>Diamond Packages</h2>
+    </div>
+
+    <div class="switch">
+      <button id="bdBtn" class="active">বাংলাদেশ · BDT</button>
+      <button id="myBtn">Malaysia · MYR</button>
+    </div>
+  </div>
+
+  <div id="packageGrid" class="grid"></div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order" class="order-section">
+
+  <div>
+    <p class="eyebrow">ORDER FORM</p>
+    <h2>আপনার অর্ডার দিন</h2>
+    <p class="muted">
+      শুধু Player UID প্রয়োজন।
+      কখনো Free Fire password দেবেন না।
+    </p>
+  </div>
+
+  <form id="orderForm" class="panel">
+
+    <label>
+      দেশ / Country
+      <select id="country">
+        <option value="BD">বাংলাদেশ</option>
+        <option value="MY">Malaysia</option>
+      </select>
+    </label>
+
+    <label>
+      Player UID
+      <input id="uid" required minlength="5" maxlength="24"
+      placeholder="আপনার Free Fire Player UID">
+    </label>
+
+    <label>
+      Diamond Package
+      <select id="package" required></select>
+    </label>
+
+    <label>
+      Payment Method
+      <select id="method" required></select>
+    </label>
+
+    <label>
+      Transaction ID / Reference
+      <input id="trx" required maxlength="100"
+      placeholder="পেমেন্টের Transaction ID">
+    </label>
+
+    <label>
+      যোগাযোগ (মোবাইল / WhatsApp)
+      <input id="contact" required maxlength="100"
+      placeholder="+880... / +60...">
+    </label>
+
+    <div class="notice">
+      পেমেন্ট করার আগে নিচের নির্দেশনা দেখুন।
+      অর্ডার জমা হলে Admin ম্যানুয়ালি যাচাই করবেন।
+    </div>
+
+    <div id="paymentInfo" class="payment"></div>
+
+    <button class="btn full" type="submit">
+      অর্ডার জমা দিন
+    </button>
+
+    <p id="formMsg" class="message"></p>
+
+  </form>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <h2>কীভাবে কাজ করে?</h2>
+
+  <div class="steps">
+
+    <article>
+      <b>01</b>
+      <h3>প্যাকেজ বাছুন</h3>
+      <p>দেশ ও Diamond প্যাকেজ নির্বাচন করুন।</p>
+    </article>
+
+    <article>
+      <b>02</b>
+      <h3>পেমেন্ট করুন</h3>
+      <p>সাইটে দেখানো পেমেন্ট নির্দেশনা অনুসরণ করুন।</p>
+    </article>
+
+    <article>
+      <b>03</b>
+      <h3>রেফারেন্স দিন</h3>
+      <p>UID ও Transaction ID দিয়ে অর্ডার জমা দিন।</p>
+    </article>
+
+    <article>
+      <b>04</b>
+      <h3>ম্যানুয়াল ডেলিভারি</h3>
+      <p>Admin পেমেন্ট যাচাই করে Top Up সম্পন্ন করবেন।</p>
+    </article>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> FF TopUp.
+  Independent third-party store; not affiliated with Garena.
+</footer>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
