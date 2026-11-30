@@ -1,1 +1,34 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FF TopUp Admin</title><link rel="stylesheet" href="style.css"></head><body><header class="top"><a class="brand" href="index.html">💎 FF <span>ADMIN</span></a><nav><a href="index.html">Store</a><button id="logout" hidden>Logout</button></nav></header><main><section><p class="eyebrow">CONTROL CENTER</p><h1>Admin Dashboard</h1><div id="authBox" class="panel" style="max-width:460px"><label>Admin Email<input id="email" type="email" autocomplete="username"></label><label>Password<input id="password" type="password" autocomplete="current-password"></label><button id="login" class="btn full">Login</button><p id="authMsg" class="message"></p></div><div id="dashboard" hidden><div class="section-head"><h2>Customer Orders</h2><button id="refresh" class="btn">Refresh</button></div><div id="orders" class="grid"></div></div></section></main><script type="module" src="admin.js"></script></body></html>
+
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FF TopUp Admin</title><link rel="stylesheet" href="style.css">
+<style>
+.banner-form{display:grid;gap:12px;max-width:650px}
+.banner-form input:not([type=checkbox]){width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccc;border-radius:8px}
+.banner-item{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;margin:12px 0;padding:12px;border:1px solid #ddd;border-radius:12px}
+.banner-item img{width:110px;height:75px;object-fit:cover;border-radius:8px}
+.banner-actions{display:flex;gap:8px;flex-wrap:wrap}.banner-actions button{padding:8px 12px}
+.hint{font-size:13px;opacity:.8}
+</style></head>
+<body>
+<header class="top"><a class="brand" href="index.html">💎 FF <span>ADMIN</span></a><nav><a href="index.html">Store</a><button id="logout" hidden>Logout</button></nav></header>
+<main><section><p class="eyebrow">CONTROL CENTER</p><h1>Admin Dashboard</h1>
+<div id="authBox" class="panel" style="max-width:460px">
+<label>Admin Email<input id="email" type="email" autocomplete="username"></label>
+<label>Password<input id="password" type="password" autocomplete="current-password"></label>
+<button id="login" class="btn full">Login</button><p id="authMsg" class="message"></p></div>
+<div id="dashboard" hidden>
+<section class="panel"><h2>Banner Management</h2>
+<p class="hint">ছবি আগে GitHub repository-তে আপলোড করুন, তারপর ছবির সরাসরি URL এখানে দিন।</p>
+<form id="bannerForm" class="banner-form">
+<label>Banner Name<input id="bannerName" required maxlength="80" placeholder="যেমন: Diamond Offer"></label>
+<label>Image URL<input id="bannerImage" type="url" required placeholder="https://raw.githubusercontent.com/..."></label>
+<label>Click Link (optional)<input id="bannerLink" type="text" placeholder="#packages অথবা https://..."></label>
+<label><input id="bannerActive" type="checkbox" checked> এই ব্যানারটি চালু রাখুন</label>
+<div class="banner-actions"><button id="bannerSave" class="btn" type="submit">Add Banner</button><button id="bannerCancel" type="button" hidden>Cancel Edit</button></div>
+<p id="bannerMsg" class="message"></p></form>
+<div id="banners"></div></section>
+<div class="section-head"><h2>Customer Orders</h2><button id="refresh" class="btn">Refresh</button></div><div id="orders" class="grid"></div>
+</div></section></main><script type="module" src="admin.js"></script></body></html>
