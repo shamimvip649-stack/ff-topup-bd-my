@@ -1,0 +1,6 @@
+
+{
+  "name": "ff-topup-backend",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-07"
+}
